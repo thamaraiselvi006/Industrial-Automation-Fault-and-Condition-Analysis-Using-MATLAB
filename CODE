@@ -1,0 +1,50 @@
+
+clc;
+clear;
+close all;
+
+% Industrial Machine Fault and Condition Analysis
+
+t = 0:0.1:10;
+
+% Normal operating parameters
+speed = 1500 + 10*sin(2*pi*0.5*t);
+temperature = 40 + 2*sin(2*pi*0.2*t);
+current = 5 + 0.2*sin(2*pi*0.5*t);
+vibration = 2 + 0.1*sin(2*pi*2*t);
+
+% Simulated abnormal conditions
+speed(t >= 4 & t <= 6) = speed(t >= 4 & t <= 6) - 250;
+temperature(t >= 6 & t <= 8) = temperature(t >= 6 & t <= 8) + 15;
+current(t >= 3 & t <= 5) = current(t >= 3 & t <= 5) + 2;
+vibration(t >= 7 & t <= 9) = vibration(t >= 7 & t <= 9) + 3;
+
+% Plot machine operating parameters
+figure;
+
+subplot(4,1,1);
+plot(t,speed,'b','LineWidth',1.5);
+title('Machine Operating Speed');
+ylabel('RPM');
+grid on;
+
+subplot(4,1,2);
+plot(t,temperature,'r','LineWidth',1.5);
+title('Machine Temperature');
+ylabel('Temperature (°C)');
+grid on;
+
+subplot(4,1,3);
+plot(t,current,'m','LineWidth',1.5);
+title('Electrical Current');
+ylabel('Current (A)');
+grid on;
+
+subplot(4,1,4);
+plot(t,vibration,'k','LineWidth',1.5);
+title('Machine Vibration');
+ylabel('Vibration (mm/s)');
+xlabel('Time (s)');
+grid on;
+
+sgtitle('Industrial Machine Fault and Condition Analysis');
